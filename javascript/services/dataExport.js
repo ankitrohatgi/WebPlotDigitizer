@@ -36,12 +36,13 @@ wpd.dataExport = (function() {
         } else if (axes instanceof wpd.CircularChartRecorderAxes) {
             val[0] = wpd.dateConverter.formatDateNumber(val[0], axes.getTimeFormat());
         } else if (axes instanceof wpd.BarAxes) {
-            val = ['', val[0]];
-            if (pixel.metadata == null) {
-                val[0] = "Bar" + ptIndex;
-            } else {
-                val[0] = pixel.metadata[0];
+            // point metadata is stored as an object ({label: ...}); older
+            // in-memory data may still carry the legacy array form
+            let label = null;
+            if (pixel.metadata != null) {
+                label = Array.isArray(pixel.metadata) ? pixel.metadata[0] : pixel.metadata.label;
             }
+            val = [(label != null && label !== '') ? label : "Bar" + ptIndex, val[0]];
         }
         return val;
     }
@@ -212,6 +213,7 @@ wpd.dataExport = (function() {
         show: show,
         generateCSV: generateCSV,
         exportToPlotly: exportToPlotly,
-        download: download
+        download: download,
+        getDatasetTables: getDatasetTables
     };
 })();

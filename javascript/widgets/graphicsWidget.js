@@ -65,8 +65,8 @@ wpd.graphicsWidget = (function() {
     const MAX_CANVAS_AREA = 268435456;
 
     // never let the shorter image dimension shrink below this many px when
-    // zooming out - past this the image is imperceptible/unusable
-    const MIN_CANVAS_DIMENSION = 20;
+    // zooming out - much smaller and the image is too small to see or use
+    const MIN_CANVAS_DIMENSION = 200;
 
     let aspectRatio = 1.0;
     let originalImageData = null;

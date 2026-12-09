@@ -51,6 +51,7 @@ module.exports = function(config) {
             "javascript/services/matWriter.js",
             "javascript/services/xlsxWriter.js",
             "javascript/services/tableExport.js",
+            "javascript/services/dataExport.js",
             "javascript/widgets/*.js",
             "javascript/tools/base/*.js",
             "javascript/tools/*.js",

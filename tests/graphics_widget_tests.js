@@ -426,10 +426,15 @@ QUnit.test("setZoomRatio is clamped between the min and max zoom ratios", (asser
 
     wpd.graphicsWidget.setZoomRatio(1e9);
     assertClose(assert, wpd.graphicsWidget.getZoomRatio(), wpd.graphicsWidget.getMaxZoomRatio(), 1e-9, "clamped down to the max");
+    // the zoom-out floor keeps the shorter side at a usable size
+    const size = wpd.graphicsWidget.getImageSize();
+    const minRatio = wpd.graphicsWidget.getMinZoomRatio();
+    assert.ok(minRatio === 1 || Math.min(size.width, size.height) * minRatio >= 199.999,
+        "zoomed-out image is at least 200px on its shorter side (or true size)");
 });
 
 QUnit.test("100% zoom is always reachable, even for images smaller than the minimum canvas size", async (assert) => {
-    // synthesize an image smaller than MIN_CANVAS_DIMENSION (20px) on both sides
+    // synthesize an image smaller than MIN_CANVAS_DIMENSION (200px) on both sides
     const tinyCanvas = document.createElement("canvas");
     tinyCanvas.width = 16;
     tinyCanvas.height = 16;
