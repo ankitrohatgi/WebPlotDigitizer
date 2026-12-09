@@ -1,7 +1,7 @@
 /*
     WebPlotDigitizer - web based chart data extraction software (and more)
     
-    Copyright (C) 2025 Ankit Rohatgi
+    Copyright (C) 2026 Ankit Rohatgi
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
@@ -36,14 +36,59 @@ wpd.dataExport = (function() {
         } else if (axes instanceof wpd.CircularChartRecorderAxes) {
             val[0] = wpd.dateConverter.formatDateNumber(val[0], axes.getTimeFormat());
         } else if (axes instanceof wpd.BarAxes) {
-            val = ['', val[0]];
-            if (pixel.metadata == null) {
-                val[0] = "Bar" + ptIndex;
-            } else {
-                val[0] = pixel.metadata[0];
+            // point metadata is stored as an object ({label: ...}); older
+            // in-memory data may still carry the legacy array form
+            let label = null;
+            if (pixel.metadata != null) {
+                label = Array.isArray(pixel.metadata) ? pixel.metadata[0] : pixel.metadata.label;
             }
+            val = [(label != null && label !== '') ? label : "Bar" + ptIndex, val[0]];
         }
         return val;
+    }
+
+    function getDatasetTables() {
+        let plotData = wpd.appData.getPlotData();
+        let dsColl = plotData.getDatasets();
+        let tables = [];
+
+        for (let i = 0; i < dsColl.length; i++) {
+            let axes = plotData.getAxesForDataset(dsColl[i]);
+            if (axes == null)
+                continue;
+            let axLab = axes.getAxesLabels();
+            let pts = dsColl[i].getCount();
+            let rows = [];
+            for (let j = 0; j < pts; j++) {
+                let px = dsColl[i].getPixel(j);
+                rows.push(getValueAtPixel(j, axes, px));
+            }
+            tables.push({
+                name: dsColl[i].name,
+                headers: axLab,
+                rows: rows
+            });
+        }
+
+        return tables;
+    }
+
+    function download() {
+        let format = document.getElementById('export-all-data-format').value;
+        wpd.popup.close('export-all-data-popup');
+
+        if (format === 'csv') {
+            generateCSV();
+            return;
+        }
+
+        let tables = getDatasetTables();
+        if (tables.length === 0) {
+            wpd.messagePopup.show(wpd.gettext('no-datasets-to-export-error'),
+                wpd.gettext('no-datasets-to-export'));
+            return;
+        }
+        wpd.tableExport.download(format, tables, 'wpd_datasets');
     }
 
     function generateCSV() {
@@ -167,6 +212,8 @@ wpd.dataExport = (function() {
     return {
         show: show,
         generateCSV: generateCSV,
-        exportToPlotly: exportToPlotly
+        exportToPlotly: exportToPlotly,
+        download: download,
+        getDatasetTables: getDatasetTables
     };
 })();
