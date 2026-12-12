@@ -31,11 +31,6 @@
         <button onclick="wpd.dataSeriesManagement.showAddDataset();" class="toolbar-button has-tooltip" data-tooltip="{{ _('Add Dataset') }}">
             <i class="bi-database-add"></i> <span class="toolbar-button-label"></span>
         </button>
-        {% if app_mode == "cloud" %}
-        <button onclick="wpd.ai.assist();" class="toolbar-button has-tooltip" data-tooltip="{{ _('Autogenerate Calibration and Datasets (Experimental)') }}">
-            {{ _("AI Assist") }}
-        </button>
-        {% endif %}
     </p>
 </div>
 

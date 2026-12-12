@@ -37,7 +37,7 @@ wpd.loadDefaultImage = function() {
             type: "image/png"
         };
         let file = new File([data], "start.png", metadata);
-        wpd.imageManager.initializeFileManager([file], true);
+        wpd.imageManager.initializeFileManager([file]);
         await wpd.imageManager.loadFromFile(file);
         wpd.busyNote.close();
         if (!wpd.browserInfo.isElectronBrowser()) {

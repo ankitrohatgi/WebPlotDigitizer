@@ -171,7 +171,6 @@ Services
 - `saveResume.js` - Project persistence and cloud integration
 - `dataExport.js` - CSV/JSON/Plotly export
 - `cloud.js` - Automeris cloud API integration
-- `ai.js` - AI Assist integration
 - `prefs.js` - User preferences/settings
 - `download.js` - File download utilities
 - `log.js` - Application logging

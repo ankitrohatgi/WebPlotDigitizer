@@ -192,7 +192,6 @@
     <p>{{ _("Licenses:") }}</p>
     <ul>
         <li>{{ _("WebPlotDigitizer (frontend UI) is distributed under the <a href=\"https://www.gnu.org/licenses/agpl-3.0.en.html\" target=\"_blank\">GNU Affero General Public License Version 3.0</a>.") }}</li>
-        <li>{{ _("The AI Assist (server side backend) is proprietary software owned by Automeris LLC.") }}</li>
     </ul>
     <p>&nbsp;</p>
     <p align="center"><input type="button" value="{{ _("Close") }}" onclick="wpd.popup.close('helpWindow');"></p>
@@ -526,21 +525,6 @@
             <input type="button" value="{{ _("Cancel") }}" onclick="wpd.calibrateAxesDialog.cancel();" />
         </p>
     </div>
-</div>
-
-<div id="ai-assist-dialog" class="popup" style="width:400px;">
-    <div class="popupheading">{{ _("AI Assist (Experimental)") }}</div>
-    <p>{{ _("AI assist is an experimental feature that uses state-of-the-art multimodal AI models on your image to auto detect axes information and datasets. This feature is under active development and more capabilities will be added soon.") }}</p>
-    <p>{{ _("Click run to attempt auto-generating Axes and Datasets for your image.") }}</p>
-    <p>&nbsp;</p>
-    <p align="center">{{ _("Quota used:") }} <span id="ai-assist-quota"></span></p>
-    <p align="center"><span id="ai-assist-status" style="color: blue;"></span></p>
-    <p>&nbsp;</p>
-    <p align="center">
-        <input type="button" value="{{ _("Run") }}" onclick="wpd.ai.runQuery();" id="ai-assist-run-btn" />
-        &nbsp;
-        <input type="button" value="{{ _("Cancel") }}" onclick="wpd.popup.close('ai-assist-dialog');" />
-    </p>
 </div>
 
 <div id="custom-indeps-dialog" class="popup" style="width:400px;">

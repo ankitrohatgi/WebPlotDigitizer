@@ -22,7 +22,7 @@ Visit: https://automeris.io/docs/
 
 WPD frontend is distributed under GNU AGPL v3 license (this repository). 
 
-Automeris "AI Assist" and other related cloud based systems are closed source and owned by Automeris LLC (owned by Ankit Rohatgi).
+Automeris cloud based systems are closed source and owned by Automeris LLC (owned by Ankit Rohatgi).
 
 ## Contact
 
